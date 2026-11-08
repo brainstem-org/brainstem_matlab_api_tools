@@ -18,7 +18,7 @@
 %   brainstem.load                     - Load records from any model
 %   brainstem.save                     - Create or update records (POST/PUT/PATCH)
 %   brainstem.delete                   - Delete a record by UUID
-%   brainstem.export_project           - Download a project's JSON export (format 2.1)
+%   brainstem.export_project           - Download a project's JSON export (format 2.x)
 %   brainstem.export_session           - Download one session's JSON export
 %   brainstem.agent_reference          - Read a page of the server's public agent reference
 %   brainstem.get_token                - Acquire and cache an API token via device flow

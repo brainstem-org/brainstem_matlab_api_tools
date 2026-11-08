@@ -23,7 +23,7 @@ The tutorial demonstrates how to:
 - **Deleting Entries:** Remove records by UUID.
 - **Loading Public Data:** Access public projects and data using the public portal, also anonymously.
 - **Pagination:** Load all records across multiple pages automatically.
-- **Exports:** Download a project or session as versioned JSON (format 2.1).
+- **Exports:** Download a project or session as versioned JSON (format 2.x).
 - **Agent reference:** Read the server's own description of its API.
 
 ## Authentication
@@ -93,7 +93,7 @@ client.delete(out.sessions(1).id, 'session');
 | `brainstem.load` | Load records from any BrainSTEM model |
 | `brainstem.save` | Create or update records (POST / PUT / PATCH) |
 | `brainstem.delete` | Delete a record by UUID |
-| `brainstem.export_project` | Download a project's JSON export (format 2.1), directly or as a background job |
+| `brainstem.export_project` | Download a project's JSON export (format 2.x), directly or as a background job |
 | `brainstem.export_session` | Download one session's JSON export: the content of one NWB file |
 | `brainstem.agent_reference` | Read a page of the server's public agent reference |
 | `brainstem.env_defaults` | Server URL and token resolved from the environment |
@@ -168,7 +168,7 @@ Every REST resource of the server can be loaded and saved by name, including the
 ### Exports and the agent reference
 
 ```matlab
-% One JSON document (format 2.1) with every record of the project you may read.
+% One JSON document (format 2.x) with every record of the project you may read.
 export = client.export_project('<project_uuid>');
 export.export_info.record_count
 

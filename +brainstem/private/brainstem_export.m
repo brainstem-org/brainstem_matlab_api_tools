@@ -4,7 +4,7 @@ function output = brainstem_export(model, record_id, varargin)
 %   output = brainstem_export(model, record_id, 'background', tf, 'file', path, ...)
 %
 %   model is 'project' or 'session'. Direct exports GET
-%   /api/private/stem/<model>/<id>/export/ (format 2.1 JSON). With 'background', the
+%   /api/private/stem/<model>/<id>/export/ (format 2.x JSON). With 'background', the
 %   export is queued as a server job (POST .../export/), polled at
 %   .../export-jobs/<job_id>/ and downloaded (gzip) when it completes, as the Python
 %   client's export_project(background=True) does. Errors raise BrainSTEM:export.

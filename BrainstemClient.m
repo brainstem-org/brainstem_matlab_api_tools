@@ -102,7 +102,7 @@ classdef BrainstemClient < handle
 %     % Load public projects
 %     out = client.load('project', 'portal', 'public');
 %
-%     % Export a project (format 2.1 JSON), also to a file for brainstem-nwb
+%     % Export a project (format 2.x JSON), also to a file for brainstem-nwb
 %     export = client.export_project('<project_uuid>', 'file', 'project.json.gz');
 %
 %     % Read the server's agent reference

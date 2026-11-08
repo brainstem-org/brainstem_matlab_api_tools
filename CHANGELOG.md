@@ -3,7 +3,7 @@
 ## 2.1 (unreleased)
 
 Server requirements: BrainSTEM with the `specimen-1` data model, the project/session export API
-(format 2.1) and the public agent reference (`/reference/`).
+(format 2.x; www.brainstem.org serves 2.2) and the public agent reference (`/reference/`).
 
 ### Added
 - `brainstem.export_project`, `brainstem.export_session` and the matching client methods: direct or
@@ -29,6 +29,10 @@ Server requirements: BrainSTEM with the `specimen-1` data model, the project/ses
   waiting for the 15-minute timeout.
 - Consumable stock list responses are read under the server's current key `consumable_stocks`.
 - `disp(client)` no longer prints part of the token.
+- `specimen` list responses are read under the server's key `specimens`.
+
+### Removed
+- The `dataacquisitionprocedure` and `admingroup` routes, which the server no longer serves.
 
 ## 2.0 (March 2026)
 

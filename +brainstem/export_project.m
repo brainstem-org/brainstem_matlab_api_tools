@@ -1,5 +1,5 @@
 function output = export_project(project_id, varargin)
-% EXPORT_PROJECT  Download a project's versioned JSON export (format 2.1).
+% EXPORT_PROJECT  Download a project's versioned JSON export (format 2.x).
 %
 %   output = brainstem.export_project(PROJECT_ID)
 %   output = brainstem.export_project(PROJECT_ID, 'background', true)

@@ -177,7 +177,7 @@ classdef BrainstemTests < matlab.unittest.TestCase
                      'dataacquisitioninterface','modules'; 'anatomicalregion','taxonomies'; ...
                      'anatomicalreference','taxonomies'; 'coordinatetransform','taxonomies'; ...
                      'speciesapproval','taxonomies'; 'setupmembershipinvitation','personal_attributes'; ...
-                     'admingroup','users'; 'pendinginvitation','users'};
+                     'pendinginvitation','users'};
             for i = 1:size(cases, 1)
                 tc.verifyEqual(brainstem.get_app_from_model(cases{i,1}), cases{i,2}, cases{i,1});
             end
@@ -190,6 +190,7 @@ classdef BrainstemTests < matlab.unittest.TestCase
             tc.verifyEqual(brainstem_response_key('session'), 'sessions');
             tc.verifyEqual(brainstem_response_key('dataacquisition'), 'data_acquisitions');
             tc.verifyEqual(brainstem_response_key('anatomicalregion'), 'anatomical_regions');
+            tc.verifyEqual(brainstem_response_key('specimen'), 'specimens');
         end
 
         function testResponseKeyMatchesJsondecode(tc)

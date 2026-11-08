@@ -129,7 +129,7 @@ public_projects = public_client.load('project', 'portal', 'public', 'load_all', 
 
 %% 9. Exporting a project or a session
 
-% One JSON document (format 2.1) with every record of the project or session you may
+% One JSON document (format 2.x) with every record of the project or session you may
 % read. 'file' keeps the original JSON (with '.gz' it is compressed) for brainstem-nwb
 % and other tools; the returned struct has jsondecode's sanitized field names.
 % export = client.export_project('<project_uuid>', 'file', 'project-export.json.gz');
