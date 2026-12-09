@@ -7,7 +7,8 @@ function output = load(varargin)
 %     model    - Model name, e.g. 'session', 'project', 'subject'  (default: 'session')
 %     portal   - 'private' (default) or 'public'
 %     app      - App name; auto-detected from model if omitted
-%     id       - UUID string; fetches a single record at /<model>/<id>/
+%     id       - UUID string; fetches a single record at /<model>/<id>/. filter, sort,
+%                limit and offset then do not apply; include does.
 %     filter   - Cell array of {field, value} pairs, e.g. {'name.icontains','Rat'}
 %     sort     - Cell array of field names; prefix '-' for descending
 %     include  - Cell array of relational fields to sideload. Their records come back
@@ -25,6 +26,7 @@ function output = load(varargin)
 %     output = brainstem.load('model','session','id','<session_uuid>');
 %     output = brainstem.load('model','session','filter',{'name.icontains','Rat'},'sort',{'-name'});
 %     output = brainstem.load('model','session','include',{'behaviors','manipulations'});
+%     output = brainstem.load('model','session','id','<session_uuid>','include',{'dataacquisition','epochs'});
 %     output = brainstem.load('model','session','load_all',true);
 %     output = brainstem.load('model','project','portal','public');
 
@@ -78,10 +80,15 @@ end
 if ~isempty(parameters.id)
     url = brainstem_build_url(parameters.settings.url, parameters.portal, ...
                               parameters.app, parameters.model, parameters.id);
+    % Sideloading applies to one record as well as to a list; filter, sort and paging do not.
+    url = [url, brainstem_build_query_string({}, {}, parameters.include)];
     try
         output = webread(url, options);
     catch ME
         error('BrainSTEM:load', 'API error fetching %s: %s', url, brainstem_parse_api_error(ME));
+    end
+    if ~isempty(parameters.include)
+        output = mark_included_record(output, parameters.id, parameters.include);
     end
     return
 end
@@ -166,6 +173,24 @@ for k = 1:numel(keys)
     value = page_output.(keys{k});
     if (isstruct(value) || iscell(value)) && ~isempty(value)
         tf = true;
+        return
+    end
+end
+end
+
+
+function output = mark_included_record(output, id, include)
+% The same mark as MARK_INCLUDED, for the one record of a fetch by id: it sits under the
+% model's singular key, next to the sideloaded lists.
+if ~isstruct(output)
+    return
+end
+keys = fieldnames(output);
+for k = 1:numel(keys)
+    value = output.(keys{k});
+    if isstruct(value) && isscalar(value) && isfield(value, 'id') ...
+            && ischar(value.id) && strcmpi(value.id, id)
+        output.(keys{k}).brainstem_included = reshape(include, 1, []);
         return
     end
 end

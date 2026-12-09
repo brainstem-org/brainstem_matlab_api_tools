@@ -31,6 +31,11 @@ Server requirements: BrainSTEM with the `specimen-1` data model, the project/ses
 - `disp(client)` no longer prints part of the token.
 - `specimen` list responses are read under the server's key `specimens`.
 
+### Fixed
+- `brainstem.load` with both `id` and `include` now sends the includes, so the related records of a
+  single record are sideloaded as they are for a list, and the record carries the `brainstem_included`
+  mark. Before, `include` was dropped whenever `id` was set.
+
 ### Removed
 - The `dataacquisitionprocedure` and `admingroup` routes, which the server no longer serves.
 

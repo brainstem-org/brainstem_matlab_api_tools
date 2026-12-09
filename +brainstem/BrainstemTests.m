@@ -885,6 +885,23 @@ classdef BrainstemTests < matlab.unittest.TestCase
             tc.verifyTrue(isfield(out.sessions, 'brainstem_included'));
         end
 
+        function testLoadByIdSideloadsIncludes(tc)
+            % include must reach the server on a fetch by id, and the record must carry the mark.
+            settings = struct('url', tc.BASE_URL, 'token', '');
+            args = {'portal', 'public', 'settings', settings};
+            recordings = brainstem.load('model', 'dataacquisition', args{:}, 'limit', 1);
+            tc.assumeNotEmpty(recordings.data_acquisitions);
+            session_id = recordings.data_acquisitions(1).session;
+            out = brainstem.load('model', 'session', args{:}, 'id', session_id, ...
+                                 'include', {'dataacquisition'});
+            tc.verifyEqual(out.session.id, session_id);
+            tc.verifyTrue(isfield(out, 'data_acquisitions'));
+            tc.verifyEqual(out.session.brainstem_included, {'dataacquisition'});
+            plain = brainstem.load('model', 'session', args{:}, 'id', session_id);
+            tc.verifyFalse(isfield(plain, 'data_acquisitions'));
+            tc.verifyFalse(isfield(plain.session, 'brainstem_included'));
+        end
+
         function testManualPaging(tc)
             settings = struct('url', tc.BASE_URL, 'token', '');
             page2 = brainstem.load('model', 'session', 'portal', 'public', ...
